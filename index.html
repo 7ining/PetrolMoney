@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petrol Money</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card">
+        <div class="hero">
+          <span class="hero-icon">⛽</span>
+          <div>
+            <h1>Petrol Money</h1>
+            <p>Calculate fuel costs for your journey.</p>
+          </div>
+        </div>
+
+        <form id="journey-form" class="form-grid">
+          <div class="field-row">
+            <label for="plate">Number plate <span class="hint">optional — auto-fills fuel type & MPG</span></label>
+            <input id="plate" name="plate" type="text" placeholder="E.G. AB12 CDE" />
+          </div>
+
+          <div class="field-row">
+            <label for="from">From <span class="hint">postcode or address</span></label>
+            <input id="from" name="from" type="text" placeholder="e.g. PO1 1AQ" required />
+          </div>
+
+          <div class="field-row">
+            <label for="to">To <span class="hint">postcode or address</span></label>
+            <input id="to" name="to" type="text" placeholder="e.g. SO14 7FZ" required />
+          </div>
+
+          <div class="field-row">
+            <label for="fuelType">Fuel type</label>
+            <select id="fuelType" name="fuelType">
+              <option value="E10">E10 (Unleaded)</option>
+              <option value="95">95 (Unleaded)</option>
+              <option value="97">97 (Super Unleaded)</option>
+              <option value="diesel">Diesel</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="price">Price per litre (p)</label>
+            <input id="price" name="price" type="number" step="0.1" placeholder="e.g. 149.9" required />
+          </div>
+
+          <div class="split-row">
+            <div class="field-row small">
+              <label for="distance">Distance</label>
+              <input id="distance" name="distance" type="number" step="0.1" placeholder="30" />
+            </div>
+            <div class="field-row small">
+              <label for="mpg">Efficiency (MPG)</label>
+              <input id="mpg" name="mpg" type="number" step="0.1" placeholder="35" required />
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label><input id="imperial" name="imperial" type="checkbox" checked /> Imperial (miles / MPG)</label>
+            <label><input id="roundTrip" name="roundTrip" type="checkbox" /> Round trip</label>
+          </div>
+
+          <div class="option-row split-toggle-row">
+            <label><input id="split" name="split" type="checkbox" /> Splitting with passengers</label>
+            <div class="split-controls" id="split-controls">
+              <input id="passengers" name="passengers" type="number" min="0" value="1" />
+              <label><input id="includeDriver" name="includeDriver" type="checkbox" checked /> Include driver</label>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" id="calculate">Calculate</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </form>
+
+        <section class="results" id="results" aria-live="polite"></section>
+
+        <div class="footer-note">
+          <p>Price auto-fill and number plate lookup require specialised API integration. This page uses route distance and fuel cost calculation logic to estimate what everyone owes.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
